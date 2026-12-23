@@ -36,3 +36,28 @@ handling. Run the corresponding adapter tests separately when changing a shared 
 Follow [CONTRIBUTING.md](../../CONTRIBUTING.md), project governance, code of conduct, and security
 policy. Keep examples runnable and fixtures free of secrets or real cache contents. Distinguish
 local validation from hosted CI and provider release evidence.
+
+## Release readiness
+
+Before publishing, align the alpha version in `pyproject.toml`, `CHANGELOG.md`, and release notes.
+Inspect the wheel and source distribution for the public async protocol, exported names, license,
+typing marker, and dependency metadata. Verify clean installation on CPython 3.11–3.14 and confirm
+the shared contract has no provider SDK or network dependency.
+
+Review contract changes against every adapter and consumer. Preserve non-empty string keys, opaque
+byte values, `None` for missing values, deletion result semantics, positive integer TTLs, and the
+async close lifecycle. Keep serialization, cache-aside policy, eviction, consistency, and distributed
+locking outside this contract. Document a guarantee only if every conforming backend can provide it;
+state TTL precision, expiration timing, and other provider-varying behavior in the relevant adapter
+guides instead of promoting an adapter detail to the shared API.
+
+Verify error boundaries and resource ownership: invalid arguments map to `CacheConfigurationError`,
+backend failures map to `CacheOperationError` without provider or credential detail, cancellation
+propagates unchanged, and the application or adapter that creates the cache closes it. Review any
+contract change for downstream adapter compatibility and include migration guidance before
+publication.
+
+Separate protocol/type tests from provider-backed evidence. A release claim about TTL precision,
+expiry, network failure, or resource cleanup must identify the adapter and backend/version tested.
+Structural compatibility in this repository cannot establish those behaviors for Redis or another
+provider; report unverified adapters explicitly.
