@@ -39,7 +39,7 @@ adapter; it is not installed as a dependency of this capability package.
 
 ## Documentation
 
-The package-specific guides cover [architecture](docs/architecture/overview.md), [operations and security](docs/operations/README.md), and [development](docs/development/README.md), with [security guidance](docs/security/overview.md). The [documentation index](docs/README.md) links to the full package overview and project policies.
+The package-specific guides cover [architecture](docs/architecture/overview.md), [operations and security](docs/operations/README.md), and [development](docs/development/README.md), with [security guidance](docs/security/overview.md). See the [changelog](CHANGELOG.md) for notable changes. The [documentation index](docs/README.md) links to the full package overview and project policies.
 
 ## Development
 
