@@ -7,10 +7,11 @@ package. The distribution requires Python 3.11 through 3.14 and is currently alp
 
 ## Contract
 
-Install the capability only when an application or adapter needs its shared API:
+From the Orbit workspace root, install the capability only when an application or adapter needs its
+shared API:
 
 ```bash
-python -m pip install orbit-cache
+python -m pip install -e ./orbit-cache
 ```
 
 `AsyncCache` defines `get`, `set`, `delete`, and `aclose`. Keys are non-empty strings and values
