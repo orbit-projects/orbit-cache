@@ -40,9 +40,10 @@ local validation from hosted CI and provider release evidence.
 ## Release readiness
 
 Before publishing, align the alpha version in `pyproject.toml`, `CHANGELOG.md`, and release notes.
-Inspect the wheel and source distribution for the public async protocol, exported names, license,
-typing marker, and dependency metadata. Verify clean installation on CPython 3.11–3.14 and confirm
-the shared contract has no provider SDK or network dependency.
+CI installs the built wheel and source distribution into isolated targets and imports the package
+outside the checkout on CPython 3.11–3.14. Inspect the archives for the public async protocol,
+exported names, license, typing marker, and dependency metadata, and confirm the shared contract has
+no provider SDK or network dependency.
 
 Review contract changes against every adapter and consumer. Preserve non-empty string keys, opaque
 byte values, `None` for missing values, deletion result semantics, positive integer TTLs, and the
