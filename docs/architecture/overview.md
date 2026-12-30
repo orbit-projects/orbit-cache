@@ -55,11 +55,6 @@ whether close drains in-flight operations, how cancellation interacts with clean
 failed close is surfaced. Register one application-scoped resource with Core instead of managing
 duplicate cache clients from independent lifecycle hooks.
 
-## Source layout and status
+## Compatibility
 
-- `src/orbit_cache/contracts.py`: public protocol and dependency registration key.
-- `src/orbit_cache/errors.py`: shared cache exception hierarchy.
-- `src/orbit_cache/__init__.py`: supported package exports.
-
-The distribution is in alpha and declares Python `>=3.11,<3.15`. Its API may change before a
-stable release. See `pyproject.toml` for authoritative version and dependency metadata.
+The package supports Python `>=3.11,<3.15`. Its API may change before a stable release.
